@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriel Machado Tavares — Developer</title>
+<meta name="description" content="Developer based in Madrid. Security tooling, cloud, ML pipelines, and systems software in Python, TypeScript, and Rust.">
+
+<!-- Fonts: IBM Plex Mono for headings (terminal/technical character),
+     IBM Plex Sans for body. Single family, distinct, highly legible. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ---------------------------------------------------------------
+     DESIGN TOKENS
+     --------------------------------------------------------------- */
+  :root {
+    --bg:          #0a0a0a;   /* near-black, not pure black */
+    --bg-raised:   #101010;
+    --line:        #1c1c1c;   /* hairline separators */
+    --line-soft:   #161616;
+    --text:        #e8e8e8;   /* primary text */
+    --text-dim:    #6a6a6a;   /* secondary text */
+    --text-faint:  #444444;   /* tertiary / labels */
+    --accent:      #ffd400;   /* AIKO yellow, used sparingly */
+    --accent-dim:  #6b5a00;
+    --max-width:   1080px;
+    --gutter:      clamp(20px, 5vw, 48px);
+  }
+
+  /* ---------------------------------------------------------------
+     RESET
+     --------------------------------------------------------------- */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  /* ---------------------------------------------------------------
+     LAYOUT PRIMITIVES
+     --------------------------------------------------------------- */
+  .wrap {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+    position: relative;
+    z-index: 1;
+  }
+
+  .mono { font-family: "IBM Plex Mono", monospace; }
+
+  /* section label, e.g. PROJECTS */
+  .section-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 2.4rem;
+  }
+
+  /* ---------------------------------------------------------------
+     NAV
+     --------------------------------------------------------------- */
+  header.nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(10,10,10,0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    gap: 16px;
+  }
+  .nav-name {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    gap: clamp(14px, 2.6vw, 30px);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    transition: color 0.18s ease;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a.cv { color: var(--accent); }
+  .nav-links a.cv:hover { color: var(--text); }
+
+  @media (max-width: 560px) {
+    .nav-name { font-size: 0.68rem; letter-spacing: 0.06em; }
+    .nav-links { gap: 12px; font-size: 0.62rem; letter-spacing: 0.08em; }
+  }
+
+  /* ---------------------------------------------------------------
+     HERO  (+ matrix rain canvas)
+     --------------------------------------------------------------- */
+  .hero {
+    position: relative;
+    padding-top: clamp(90px, 16vh, 170px);
+    padding-bottom: clamp(80px, 14vh, 150px);
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+  }
+  #matrix {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* fade the rain toward the bottom and sides so it never fights the text */
+    mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+    opacity: 0.55;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  .hero-name {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 1.8rem;
+  }
+  .hero-tagline {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 600;
+    font-size: clamp(2rem, 6.2vw, 4.1rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    max-width: 16ch;
+  }
+  .hero-sub {
+    margin-top: 2.4rem;
+    max-width: 52ch;
+    color: var(--text-dim);
+    font-size: 1.02rem;
+    line-height: 1.7;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  /* ---------------------------------------------------------------
+     SECTIONS
+     --------------------------------------------------------------- */
+  section.block { padding-top: clamp(70px, 11vh, 120px); padding-bottom: clamp(70px, 11vh, 120px); }
+  section.block + section.block { border-top: 1px solid var(--line); }
+
+  /* ---------------------------------------------------------------
+     PROJECTS
+     --------------------------------------------------------------- */
+  .project {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 2.6rem 0;
+    border-top: 1px solid var(--line);
+    transition: background 0.25s ease;
+  }
+  .project:last-of-type { border-bottom: 1px solid var(--line); }
+
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .project-name {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(1.3rem, 3vw, 1.85rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .project-index {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    letter-spacing: 0.1em;
+  }
+
+  .project-desc {
+    color: var(--text);
+    max-width: 64ch;
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  .project-desc code {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.88em;
+    color: var(--accent);
+  }
+  .project-demo {
+    color: var(--text-dim);
+    max-width: 64ch;
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+  .project-demo b {
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+  }
+  .stack span {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.62rem;
+    border-radius: 2px;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .project:hover .stack span { border-color: #262626; }
+
+  .project-links {
+    display: flex;
+    gap: 1.4rem;
+    margin-top: 0.6rem;
+  }
+  .project-links a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    border-bottom: 1px solid var(--accent-dim);
+    padding-bottom: 2px;
+    transition: color 0.18s ease, border-color 0.18s ease;
+  }
+  .project-links a:hover { color: var(--accent); border-color: var(--accent); }
+  .project-links a .arr { color: var(--accent); }
+
+  /* ---------------------------------------------------------------
+     ABOUT
+     --------------------------------------------------------------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: clamp(2rem, 6vw, 5rem);
+  }
+  @media (max-width: 760px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  .about-body p { color: var(--text); margin-bottom: 1.2rem; max-width: 56ch; }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-body strong { color: var(--accent); font-weight: 500; }
+
+  .certs-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 1.2rem;
+  }
+  .certs li {
+    list-style: none;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line-soft);
+    line-height: 1.45;
+  }
+  .certs li:first-child { padding-top: 0; }
+  .certs li:last-child { border-bottom: none; }
+  .certs li b { color: var(--text); font-weight: 500; display: block; font-size: 0.92rem; }
+  .certs li span { font-family: "IBM Plex Mono", monospace; font-size: 0.74rem; color: var(--text-faint); }
+
+  /* ---------------------------------------------------------------
+     CONTACT
+     --------------------------------------------------------------- */
+  .contact-line {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+  }
+  .contact-email {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: clamp(1.2rem, 4.4vw, 2.2rem);
+    font-weight: 600;
+    color: var(--text);
+    display: inline-block;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.3rem;
+    transition: color 0.2s ease, border-color 0.2s ease;
+    word-break: break-all;
+  }
+  .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+
+  .contact-socials {
+    display: flex;
+    gap: 1.6rem;
+    margin-top: 2.4rem;
+  }
+  .contact-socials a {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    transition: color 0.18s ease;
+  }
+  .contact-socials a:hover { color: var(--accent); }
+  .contact-socials a .arr { color: var(--text-faint); }
+  .contact-socials a:hover .arr { color: var(--accent); }
+
+  /* ---------------------------------------------------------------
+     FOOTER
+     --------------------------------------------------------------- */
+  footer.site-foot {
+    border-top: 1px solid var(--line);
+    padding: 2.4rem 0;
+  }
+  .foot-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--text-faint);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #matrix { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================== NAV ============================== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-name">Gabriel Machado Tavares</a>
+    <nav class="nav-links">
+      <a href="https://github.com/GlennsDms" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/gabriel-tavares-14106529a/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:gabrielmachadotavares@hotmail.com">Email</a>
+      <a href="cv.pdf" target="_blank" rel="noopener" class="cv">CV &darr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================== HERO ============================== -->
+<a id="top"></a>
+<section class="hero">
+  <canvas id="matrix" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="hero-name">Gabriel Machado Tavares</p>
+    <h1 class="hero-tagline">I build tools that work in production</h1>
+    <p class="hero-sub">
+      Developer based in <strong>Madrid</strong>, focused on
+      <strong>security tooling</strong>, <strong>cloud</strong>, ML pipelines,
+      and systems software — in <strong>Python</strong>, <strong>TypeScript</strong>, and <strong>Rust</strong>.
+    </p>
+  </div>
+</section>
+
+<!-- ============================== PROJECTS ============================== -->
+<section class="block" id="projects">
+  <div class="wrap">
+    <p class="section-label">Projects</p>
+
+    <!-- Project 1: Genesis (first by technical ambition) -->
+    <article class="project">
+      <div class="project-head">
+        <h2 class="project-name">Genesis-Assistant</h2>
+        <span class="project-index">01 / desktop · systems</span>
+      </div>
+      <p class="project-desc">
+        A cross-platform desktop app built with Tauri 2 and React 18. Combines native
+        reminders, .ics calendar sync, and an AI chat interface with chained tool-calling
+        via the Gemini API — backed by versioned SQLite migrations and strict TypeScript
+        with zero <code>any</code> types and no clippy warnings in Rust.
+      </p>
+      <p class="project-demo">
+        <b>What it demonstrates</b>
+        Systems programming in Rust, strict frontend architecture, native OS integration,
+        and shipping a real public release with a Windows installer.
+      </p>
+      <div class="stack">
+        <span>TypeScript</span><span>React 18</span><span>Rust</span><span>Tauri 2</span><span>SQLite</span><span>Gemini API</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/GlennsDms/Genesis-Assistant" target="_blank" rel="noopener">Repo <span class="arr">&#8599;</span></a>
+        <a href="https://glennsdms.github.io/Genesis-Assistant/" target="_blank" rel="noopener">Live <span class="arr">&#8599;</span></a>
+      </div>
+    </article>
+
+    <!-- Project 2: Threat-Intel -->
+    <article class="project">
+      <div class="project-head">
+        <h2 class="project-name">Threat-Intel</h2>
+        <span class="project-index">02 / security · llm</span>
+      </div>
+      <p class="project-desc">
+        A threat intelligence aggregator that pulls IOC feeds from OTX, AbuseIPDB, and
+        URLhaus, correlates indicators, computes risk scores, and generates executive
+        reports via a local LLM (Ollama). Includes a Streamlit dashboard and STIX 2.1 export.
+      </p>
+      <p class="project-demo">
+        <b>What it demonstrates</b>
+        Working with real security data sources, building analyst-facing tooling, and
+        integrating LLMs into security workflows.
+      </p>
+      <div class="stack">
+        <span>Python</span><span>Streamlit</span><span>Ollama</span><span>pandas</span><span>typer</span><span>rich</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/GlennsDms/Threat-Intel" target="_blank" rel="noopener">Repo <span class="arr">&#8599;</span></a>
+      </div>
+    </article>
+
+    <!-- Project 3: log-sentinel -->
+    <article class="project">
+      <div class="project-head">
+        <h2 class="project-name">Log-Sentinel</h2>
+        <span class="project-index">03 / security · ml</span>
+      </div>
+      <p class="project-desc">
+        An SSH log parser that runs anomaly detection in parallel: a PyTorch autoencoder for
+        behavioral analysis alongside deterministic rule-based detection. Suspicious IPs are
+        cross-referenced against AbuseIPDB, and the run produces a structured incident summary
+        generated by a local LLM.
+      </p>
+      <p class="project-demo">
+        <b>What it demonstrates</b>
+        Applied ML in a security context, a dual-path detection architecture, and a SOC L1
+        analyst workflow simulation.
+      </p>
+      <div class="stack">
+        <span>Python</span><span>PyTorch</span><span>scikit-learn</span><span>pandas</span><span>Ollama</span><span>typer</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/GlennsDms/log-sentinel" target="_blank" rel="noopener">Repo <span class="arr">&#8599;</span></a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============================== ABOUT ============================== -->
+<section class="block" id="about">
+  <div class="wrap">
+    <p class="section-label">About</p>
+    <div class="about-grid">
+      <div class="about-body">
+        <p>
+          I'm a developer based in Madrid with 6 years of experience in high-demand tech
+          environments, including technical support for Google products at scale.
+        </p>
+        <p>
+          My focus is <strong>security and cloud</strong>. I hold certifications in AWS,
+          Palo Alto Networks (cybersecurity and cloud security), and SOC analysis, plus
+          specializations in cyber intelligence and AI applied to security. I work hands-on
+          with SIEM tooling, log analysis, incident response, network security, and threat
+          detection — and I build my own security tools to go with it: threat intelligence
+          aggregation, ML-based anomaly detection, and analyst-facing automation.
+        </p>
+        <p>
+          Alongside security, I build full-stack and systems software — Python backends,
+          applied ML pipelines, and a cross-platform desktop app in Rust and TypeScript.
+        </p>
+        <p>
+          I'm currently studying Multiplatform Application Development and looking for my
+          first developer role — in security, cloud, Python backend, applied ML, or wherever
+          the work is technically serious.
+        </p>
+      </div>
+      <div>
+        <p class="certs-label">Certifications</p>
+        <ul class="certs">
+          <li><b>AWS Certified Cloud Practitioner</b><span>Amazon Web Services · 2025</span></li>
+          <li><b>Palo Alto Networks Cybersecurity</b><span>Palo Alto Networks · 2025</span></li>
+          <li><b>Cloud Security Fundamentals</b><span>Palo Alto Networks · 2025</span></li>
+          <li><b>SOC Security Analyst L1</b><span>TryHackMe · 2026</span></li>
+          <li><b>Cyber Intelligence Specialization</b><span>ENIIT · 2026</span></li>
+          <li><b>AI Applied to Cybersecurity</b><span>ENIIT · 2026</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== CONTACT ============================== -->
+<section class="block" id="contact">
+  <div class="wrap">
+    <p class="section-label">Contact</p>
+    <p class="contact-line">Open to work. Reach out directly.</p>
+    <a href="mailto:gabrielmachadotavares@hotmail.com" class="contact-email">gabrielmachadotavares@hotmail.com</a>
+    <div class="contact-socials">
+      <a href="https://github.com/GlennsDms" target="_blank" rel="noopener">GitHub <span class="arr">&#8599;</span></a>
+      <a href="https://www.linkedin.com/in/gabriel-tavares-14106529a/" target="_blank" rel="noopener">LinkedIn <span class="arr">&#8599;</span></a>
+      <a href="cv.pdf" target="_blank" rel="noopener">CV <span class="arr">&darr;</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FOOTER ============================== -->
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <span>© 2026 Gabriel Machado Tavares</span>
+    <span>Madrid · ES</span>
+  </div>
+</footer>
+
+<!-- ============================== JS: matrix rain ============================== -->
+<script>
+  // Matrix-style character rain, confined to the hero <canvas>.
+  // Pure vanilla. Kept subtle (low opacity, monochrome yellow) so it
+  // sits behind the text rather than competing with it.
+  (function () {
+    var canvas = document.getElementById('matrix');
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var ctx = canvas.getContext('2d');
+    var hero = canvas.parentElement;
+    var glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789<>/\\{}[]=+*#$%".split("");
+    var fontSize = 16;
+    var columns = 0;
+    var drops = [];
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    function setup() {
+      var w = hero.clientWidth;
+      var h = hero.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = w + 'px';
+      canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      columns = Math.floor(w / fontSize);
+      drops = [];
+      for (var i = 0; i < columns; i++) {
+        // randomize starting offset so columns don't fall in sync
+        drops[i] = Math.random() * -50;
+      }
+    }
+
+    function draw() {
+      // translucent black wash creates the fading trail
+      ctx.fillStyle = "rgba(10, 10, 10, 0.08)";
+      ctx.fillRect(0, 0, hero.clientWidth, hero.clientHeight);
+
+      ctx.font = fontSize + "px 'IBM Plex Mono', monospace";
+
+      for (var i = 0; i < drops.length; i++) {
+        var ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+        var x = i * fontSize;
+        var y = drops[i] * fontSize;
+
+        // leading glyph brighter, trail dimmer
+        ctx.fillStyle = "rgba(255, 212, 0, 0.85)";
+        ctx.fillText(ch, x, y);
+
+        if (y > hero.clientHeight && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i] += 0.25; // fall speed (lower = slower / calmer)
+      }
+    }
+
+    var raf;
+    var last = 0;
+    function loop(t) {
+      // throttle to ~30fps for a calmer, less flickery rain
+      if (t - last > 33) { draw(); last = t; }
+      raf = requestAnimationFrame(loop);
+    }
+
+    setup();
+    raf = requestAnimationFrame(loop);
+
+    var resizeTimer;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(setup, 200);
+    });
+  })();
+</script>
+</body>
+</html>
